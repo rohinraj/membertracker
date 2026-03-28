@@ -11,12 +11,15 @@ import Navigation from './components/Navigation';
 import ProtectedRoute from './components/ProtectedRoute';
 import RoleBasedRoute from './components/RoleBasedRoute';
 import MemberForm from './components/MemberForm';
+import TeamForm from './components/TeamForm';
 
 // Pages
 import Login from './pages/Login';
 import Dashboard from './pages/Dashboard';
 import MemberList from './pages/MemberList';
 import MemberDetail from './pages/MemberDetail';
+import TeamList from './pages/TeamList';
+import TeamDetail from './pages/TeamDetail';
 import Forbidden from './pages/Forbidden';
 import NotFound from './pages/NotFound';
 
@@ -114,19 +117,52 @@ function App() {
             }
           />
 
+          {/* Team Routes */}
           <Route
             path="/teams"
             element={
               <ProtectedRoute>
                 <Layout>
-                  <div style={{ padding: '24px' }}>
-                    <h1>Teams Page</h1>
-                    <p>Coming soon in Phase 9...</p>
-                  </div>
+                  <TeamList />
                 </Layout>
               </ProtectedRoute>
             }
           />
+
+          <Route
+            path="/teams/new"
+            element={
+              <RoleBasedRoute allowedRoles={['Admin', 'OrgLead']}>
+                <Layout>
+                  <TeamForm />
+                </Layout>
+              </RoleBasedRoute>
+            }
+          />
+
+          <Route
+            path="/teams/:id"
+            element={
+              <ProtectedRoute>
+                <Layout>
+                  <TeamDetail />
+                </Layout>
+              </ProtectedRoute>
+            }
+          />
+
+          <Route
+            path="/teams/:id/edit"
+            element={
+              <RoleBasedRoute allowedRoles={['Admin', 'OrgLead']}>
+                <Layout>
+                  <TeamForm />
+                </Layout>
+              </RoleBasedRoute>
+            }
+          />
+
+          {/* Task Routes */}
 
           <Route
             path="/tasks"

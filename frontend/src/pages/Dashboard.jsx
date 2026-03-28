@@ -5,12 +5,14 @@
 import { useNavigate } from 'react-router-dom';
 import useAuthStore from '../stores/useAuthStore';
 import { useMemberStatistics } from '../hooks/useMembers';
+import { useTeamStatistics } from '../hooks/useTeams';
 import './Dashboard.css';
 
 const Dashboard = () => {
   const navigate = useNavigate();
   const user = useAuthStore((state) => state.user);
   const { data: memberStats } = useMemberStatistics();
+  const { data: teamStats } = useTeamStatistics();
 
   return (
     <div className="dashboard-container">
@@ -40,7 +42,7 @@ const Dashboard = () => {
 
         <div className="dashboard-card">
           <h3>Teams</h3>
-          <p className="card-value">--</p>
+          <p className="card-value">{teamStats?.total_teams || '--'}</p>
           <p className="card-label">Active teams</p>
         </div>
       </div>
@@ -56,8 +58,13 @@ const Dashboard = () => {
               >
                 Create Member
               </button>
+              <button 
+                className="action-button"
+                onClick={() => navigate('/teams/new')}
+              >
+                Create Team
+              </button>
               <button className="action-button">Create Task</button>
-              <button className="action-button">Create Team</button>
             </>
           )}
           <button 
@@ -66,8 +73,13 @@ const Dashboard = () => {
           >
             View Members
           </button>
+          <button 
+            className="action-button"
+            onClick={() => navigate('/teams')}
+          >
+            View Teams
+          </button>
           <button className="action-button">View Tasks</button>
-          <button className="action-button">View Teams</button>
         </div>
       </div>
     </div>

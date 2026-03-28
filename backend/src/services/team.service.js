@@ -68,13 +68,16 @@ export async function getAllTeams(options = {}) {
   );
   const total = parseInt(countResult.rows[0].count);
 
-  // Get teams with captain info
+  // Get teams with captain info and member count
   const teamsResult = await query(
     `SELECT t.id, t.name, t.org_id, t.captain_id, t.created_at, t.updated_at,
-            u.full_name as captain_name, u.email as captain_email
+            u.full_name as captain_name, u.email as captain_email,
+            COUNT(tm.member_id) as member_count
      FROM teams t
      LEFT JOIN users u ON t.captain_id = u.id
+     LEFT JOIN team_members tm ON t.id = tm.team_id
      ${whereClause}
+     GROUP BY t.id, u.full_name, u.email
      ORDER BY t.created_at DESC
      LIMIT $${paramIndex} OFFSET $${paramIndex + 1}`,
     [...params, limit, offset]
