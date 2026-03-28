@@ -1,0 +1,10 @@
+{
+  "databaseUrl": "postgresql://membertrackeruser:mupassword@localhost:5432/membertracker",
+  "migrationsTable": "pgmigrations",
+  "dir": "database/migrations",
+  "schema": "public",
+  "checkOrder": true,
+  "ignorePattern": "\\..*",
+  "direction": "up",
+  "count": 1
+}

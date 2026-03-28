@@ -1,0 +1,8 @@
+{
+  "migrationsTable": "pgmigrations",
+  "dir": "../database/migrations",
+  "schema": "public",
+  "checkOrder": true,
+  "ignorePattern": "\\..*",
+  "direction": "up"
+}
