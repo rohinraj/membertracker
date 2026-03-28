@@ -100,3 +100,14 @@ export const useMemberStatistics = () => {
     queryFn: () => memberService.getMemberStatistics(),
   });
 };
+
+/**
+ * Hook to fetch teams for a member
+ */
+export const useMemberTeams = (memberId) => {
+  return useQuery({
+    queryKey: ['members', Number(memberId), 'teams'],
+    queryFn: () => memberService.getMemberTeams(memberId),
+    enabled: !!memberId,
+  });
+};

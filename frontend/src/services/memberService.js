@@ -93,6 +93,16 @@ const memberService = {
     const response = await api.get('/members/statistics');
     return response.data;
   },
+
+  /**
+   * Get teams for a member
+   * @param {number} id - Member ID
+   * @returns {Promise<Object>}
+   */
+  getMemberTeams: async (id) => {
+    const response = await api.get(`/members/${id}/teams`);
+    return response.data;
+  },
 };
 
 export default memberService;

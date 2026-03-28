@@ -3,7 +3,8 @@
  * Display detailed information about a member
  */
 import { useNavigate, useParams } from 'react-router-dom';
-import { useMember, useDeleteMember } from '../hooks/useMembers';
+import { useMember, useDeleteMember, useMemberTeams } from '../hooks/useMembers';
+import { useMemberTasks } from '../hooks/useTasks';
 import useAuthStore from '../stores/useAuthStore';
 import './MemberDetail.css';
 
@@ -14,6 +15,8 @@ const MemberDetail = () => {
   const isAdminOrOrgLead = ['Admin', 'OrgLead'].includes(user?.role);
 
   const { data, isLoading, error } = useMember(id);
+  const { data: teamsData, isLoading: isLoadingTeams } = useMemberTeams(id);
+  const { data: tasksData, isLoading: isLoadingTasks } = useMemberTasks(id);
   const deleteMemberMutation = useDeleteMember();
 
   const handleDelete = async () => {
@@ -163,20 +166,142 @@ const MemberDetail = () => {
         </div>
       </div>
 
-      {/* Teams Section (Placeholder for future) */}
+      {/* Teams Section */}
       <div className="card" style={{ marginTop: '24px' }}>
         <h2 className="card-title">Team Membership</h2>
-        <p className="placeholder-text">
-          Team information will be available in Phase 9
-        </p>
+        {isLoadingTeams ? (
+          <div className="loading">Loading teams...</div>
+        ) : teamsData?.teams && teamsData.teams.length > 0 ? (
+          <div className="table-container">
+            <table className="data-table">
+              <thead>
+                <tr>
+                  <th>Team Name</th>
+                  <th>Joined Date</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody>
+                {teamsData.teams.map((team) => (
+                  <tr key={team.id}>
+                    <td>
+                      <button
+                        onClick={() => navigate(`/teams/${team.id}`)}
+                        className="link-button"
+                      >
+                        {team.name}
+                      </button>
+                    </td>
+                    <td>
+                      {team.joined_at
+                        ? new Date(team.joined_at).toLocaleDateString()
+                        : 'N/A'}
+                    </td>
+                    <td>
+                      <button
+                        onClick={() => navigate(`/teams/${team.id}`)}
+                        className="btn-icon"
+                        title="View Team"
+                      >
+                        👁️
+                      </button>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        ) : (
+          <div className="no-data">
+            <p>This member is not assigned to any teams yet.</p>
+          </div>
+        )}
       </div>
 
-      {/* Tasks Section (Placeholder for future) */}
+      {/* Tasks Section */}
       <div className="card" style={{ marginTop: '24px' }}>
         <h2 className="card-title">Assigned Tasks</h2>
-        <p className="placeholder-text">
-          Task information will be available in Phase 10
-        </p>
+        {isLoadingTasks ? (
+          <div className="loading">Loading tasks...</div>
+        ) : tasksData?.tasks && tasksData.tasks.length > 0 ? (
+          <div className="table-container">
+            <table className="data-table">
+              <thead>
+                <tr>
+                  <th>Task Title</th>
+                  <th>Scope</th>
+                  <th>Task Status</th>
+                  <th>Progress Status</th>
+                  <th>Due Date</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody>
+                {tasksData.tasks.map((task) => (
+                  <tr key={task.id}>
+                    <td>
+                      <button
+                        onClick={() => navigate(`/tasks/${task.id}`)}
+                        className="link-button"
+                      >
+                        {task.title}
+                      </button>
+                    </td>
+                    <td>
+                      <span
+                        className={`scope-badge scope-${task.scope}`}
+                      >
+                        {task.scope === 'everyone' ? 'Everyone' : 'Specific Teams'}
+                      </span>
+                    </td>
+                    <td>
+                      <span
+                        className={`status-badge status-${task.task_status.replace(
+                          '_',
+                          '-'
+                        )}`}
+                      >
+                        {task.task_status
+                          .replace('_', ' ')
+                          .replace(/\b\w/g, (l) => l.toUpperCase())}
+                      </span>
+                    </td>
+                    <td>
+                      <span
+                        className={`status-badge status-${task.progress_status.replace(
+                          '_',
+                          '-'
+                        )}`}
+                      >
+                        {task.progress_status
+                          .replace('_', ' ')
+                          .replace(/\b\w/g, (l) => l.toUpperCase())}
+                      </span>
+                    </td>
+                    <td>
+                      {task.due_date
+                        ? new Date(task.due_date).toLocaleDateString()
+                        : 'No deadline'}
+                    </td>
+                    <td>
+                      <button
+                        onClick={() => navigate(`/tasks/${task.id}`)}
+                        className="btn-icon"
+                        title="View Task"
+                      >
+                        👁️
+                      </button>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        ) : (
+          <div className="no-data">
+            <p>This member has no assigned tasks yet.</p>
+          </div>
+        )}
       </div>
     </div>
   );
