@@ -76,6 +76,7 @@ Build a member tracking application for a single organization where Admin/Org Le
 41. Implement logic: when task scope='everyone', auto-create task_progress entries for all members; when scope='specific_teams', only for members in assigned teams
 42. Add permission checks: TeamCaptain can only update progress for members in their team(s)
 
+Note : If a task is assigned to a team,each members progress can be Updated not only for team progress. 
 **Verification**: Create tasks with different scopes, verify auto-population of task_progress, test updating progress with notes, verify role-based filtering
 
 ### Phase 7: Frontend - Setup & Authentication
