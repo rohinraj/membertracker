@@ -6,6 +6,7 @@ import { useNavigate } from 'react-router-dom';
 import useAuthStore from '../stores/useAuthStore';
 import { useMemberStatistics } from '../hooks/useMembers';
 import { useTeamStatistics } from '../hooks/useTeams';
+import { useTaskStatistics } from '../hooks/useTasks';
 import './Dashboard.css';
 
 const Dashboard = () => {
@@ -13,6 +14,7 @@ const Dashboard = () => {
   const user = useAuthStore((state) => state.user);
   const { data: memberStats } = useMemberStatistics();
   const { data: teamStats } = useTeamStatistics();
+  const { data: taskStats } = useTaskStatistics();
 
   return (
     <div className="dashboard-container">
@@ -30,13 +32,13 @@ const Dashboard = () => {
 
         <div className="dashboard-card">
           <h3>Total Tasks</h3>
-          <p className="card-value">--</p>
-          <p className="card-label">Active tasks</p>
+          <p className="card-value">{taskStats?.total_tasks || '--'}</p>
+          <p className="card-label">All tasks</p>
         </div>
 
         <div className="dashboard-card">
           <h3>Pending Tasks</h3>
-          <p className="card-value">--</p>
+          <p className="card-value">{taskStats?.pending_tasks || '--'}</p>
           <p className="card-label">Need attention</p>
         </div>
 
@@ -64,7 +66,12 @@ const Dashboard = () => {
               >
                 Create Team
               </button>
-              <button className="action-button">Create Task</button>
+              <button 
+                className="action-button"
+                onClick={() => navigate('/tasks/new')}
+              >
+                Create Task
+              </button>
             </>
           )}
           <button 
@@ -79,7 +86,12 @@ const Dashboard = () => {
           >
             View Teams
           </button>
-          <button className="action-button">View Tasks</button>
+          <button 
+            className="action-button"
+            onClick={() => navigate('/tasks')}
+          >
+            View Tasks
+          </button>
         </div>
       </div>
     </div>

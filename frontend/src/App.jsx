@@ -12,6 +12,7 @@ import ProtectedRoute from './components/ProtectedRoute';
 import RoleBasedRoute from './components/RoleBasedRoute';
 import MemberForm from './components/MemberForm';
 import TeamForm from './components/TeamForm';
+import TaskForm from './components/TaskForm';
 
 // Pages
 import Login from './pages/Login';
@@ -20,6 +21,8 @@ import MemberList from './pages/MemberList';
 import MemberDetail from './pages/MemberDetail';
 import TeamList from './pages/TeamList';
 import TeamDetail from './pages/TeamDetail';
+import TaskList from './pages/TaskList';
+import TaskDetail from './pages/TaskDetail';
 import Forbidden from './pages/Forbidden';
 import NotFound from './pages/NotFound';
 
@@ -163,18 +166,47 @@ function App() {
           />
 
           {/* Task Routes */}
-
           <Route
             path="/tasks"
             element={
               <ProtectedRoute>
                 <Layout>
-                  <div style={{ padding: '24px' }}>
-                    <h1>Tasks Page</h1>
-                    <p>Coming soon in Phase 10...</p>
-                  </div>
+                  <TaskList />
                 </Layout>
               </ProtectedRoute>
+            }
+          />
+
+          <Route
+            path="/tasks/new"
+            element={
+              <RoleBasedRoute allowedRoles={['Admin', 'OrgLead']}>
+                <Layout>
+                  <TaskForm />
+                </Layout>
+              </RoleBasedRoute>
+            }
+          />
+
+          <Route
+            path="/tasks/:id"
+            element={
+              <ProtectedRoute>
+                <Layout>
+                  <TaskDetail />
+                </Layout>
+              </ProtectedRoute>
+            }
+          />
+
+          <Route
+            path="/tasks/:id/edit"
+            element={
+              <RoleBasedRoute allowedRoles={['Admin', 'OrgLead']}>
+                <Layout>
+                  <TaskForm />
+                </Layout>
+              </RoleBasedRoute>
             }
           />
 
