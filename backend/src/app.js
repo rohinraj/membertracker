@@ -5,6 +5,9 @@ import morgan from 'morgan';
 import dotenv from 'dotenv';
 import rateLimit from 'express-rate-limit';
 
+// Import routes
+import authRoutes from './routes/auth.routes.js';
+
 // Load environment variables
 dotenv.config();
 
@@ -50,8 +53,8 @@ app.get('/health', (req, res) => {
   });
 });
 
-// API Routes will be added here
-// Example: app.use('/api/auth', authRoutes);
+// API Routes
+app.use('/api/auth', authRoutes);
 
 // 404 handler
 app.use((req, res) => {
@@ -62,6 +65,60 @@ app.use((req, res) => {
 app.use((err, req, res, next) => {
   console.error('Error:', err.stack);
   
+  // JWT errors
+  if (err.name === 'JsonWebTokenError') {
+    return res.status(401).json({
+      error: 'Invalid token',
+      message: err.message
+    });
+  }
+  
+  if (err.name === 'TokenExpiredError') {
+    return res.status(401).json({
+      error: 'Token expired',
+      message: 'Your session has expired. Please login again.'
+    });
+  }
+  
+  if (err.name === 'NotBeforeError') {
+    return res.status(401).json({
+      error: 'Token not active',
+      message: err.message
+    });
+  }
+  
+  // Validation errors (express-validator)
+  if (err.name === 'ValidationError') {
+    return res.status(400).json({
+      error: 'Validation failed',
+      message: err.message,
+      ...(err.errors && { errors: err.errors })
+    });
+  }
+  
+  // Database errors
+  if (err.code && err.code.startsWith('23')) { // PostgreSQL constraint violations
+    if (err.code === '23505') {
+      return res.status(409).json({
+        error: 'Duplicate entry',
+        message: 'A record with this value already exists'
+      });
+    }
+    if (err.code === '23503') {
+      return res.status(400).json({
+        error: 'Foreign key violation',
+        message: 'Referenced record does not exist'
+      });
+    }
+    if (err.code === '23502') {
+      return res.status(400).json({
+        error: 'Missing required field',
+        message: 'A required field is missing'
+      });
+    }
+  }
+  
+  // Default error response
   const statusCode = err.statusCode || 500;
   const message = err.message || 'Internal Server Error';
   
