@@ -511,3 +511,23 @@ export async function changeTeamCaptainController(req, res) {
     });
   }
 }
+
+/**
+ * Get team statistics
+ * GET /api/teams/statistics
+ */
+export async function getTeamStatisticsController(req, res) {
+  try {
+    const { orgId } = req.user;
+
+    const statistics = await teamService.getTeamStatistics(orgId);
+
+    res.status(200).json(statistics);
+  } catch (error) {
+    console.error('Get team statistics error:', error);
+    res.status(500).json({
+      error: 'Failed to retrieve team statistics',
+      message: error.message,
+    });
+  }
+}

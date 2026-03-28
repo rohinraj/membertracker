@@ -300,3 +300,21 @@ export async function getMembersNotInTeam(teamId, orgId) {
 
   return result.rows;
 }
+
+/**
+ * Get member statistics
+ * @param {number} orgId - Organization ID
+ * @returns {Promise<Object>} Statistics object
+ */
+export async function getMemberStatistics(orgId) {
+  const result = await query(
+    `SELECT COUNT(*) as total_members
+     FROM members
+     WHERE org_id = $1`,
+    [orgId]
+  );
+
+  return {
+    total_members: result.rows[0].total_members
+  };
+}

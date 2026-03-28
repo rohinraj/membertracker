@@ -67,6 +67,18 @@ router.get(
 );
 
 /**
+ * @route   GET /api/members/statistics
+ * @desc    Get member statistics
+ * @access  Admin, OrgLead, TeamCaptain
+ */
+router.get(
+  '/statistics',
+  authenticate,
+  requireRole('Admin', 'OrgLead', 'TeamCaptain'),
+  memberController.getMemberStatisticsController
+);
+
+/**
  * @route   GET /api/members/:id
  * @desc    Get member by ID
  * @access  Admin, OrgLead, TeamCaptain (same org)

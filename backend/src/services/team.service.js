@@ -377,3 +377,21 @@ export async function addMultipleMembersToTeam(teamId, memberIds) {
     client.release();
   }
 }
+
+/**
+ * Get team statistics
+ * @param {number} orgId - Organization ID
+ * @returns {Promise<Object>} Statistics object
+ */
+export async function getTeamStatistics(orgId) {
+  const result = await query(
+    `SELECT COUNT(*) as total_teams
+     FROM teams
+     WHERE org_id = $1`,
+    [orgId]
+  );
+
+  return {
+    total_teams: result.rows[0].total_teams
+  };
+}

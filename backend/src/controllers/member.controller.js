@@ -394,3 +394,23 @@ export async function getMemberTeamsController(req, res) {
     });
   }
 }
+
+/**
+ * Get member statistics
+ * GET /api/members/statistics
+ */
+export async function getMemberStatisticsController(req, res) {
+  try {
+    const { orgId } = req.user;
+
+    const statistics = await memberService.getMemberStatistics(orgId);
+
+    res.status(200).json(statistics);
+  } catch (error) {
+    console.error('Get member statistics error:', error);
+    res.status(500).json({
+      error: 'Failed to retrieve member statistics',
+      message: error.message,
+    });
+  }
+}
