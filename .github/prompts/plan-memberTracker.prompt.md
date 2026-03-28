@@ -16,8 +16,8 @@ Build a member tracking application for a single organization where Admin/Org Le
 
 ### Phase 2: Database Schema & Migrations
 6. Create migration for `organizations` table (single org, but structured for potential expansion)
-7. Create migration for `users` table with columns: id, email, password_hash, first_name, last_name, role (Admin/OrgLead/TeamCaptain), phone, id_card_s3_url, created_at, updated_at
-8. Create migration for `members` table (non-login users) with columns: id, org_id, first_name, last_name, email, phone, id_card_s3_url, created_at, updated_at
+7. Create migration for `users` table with columns: id, email, password_hash, full_name, org_emp_id (contain alphabet and numbers), role (Admin/OrgLead/TeamCaptain/Member), phone, created_at, updated_at
+8. Create migration for `members` table (non-login users) with columns: id, email, full_name, org_emp_id (contain alphabet and numbers), phone, id_card_s3_url, id_card_info (a json containing all data in id card), created_at, updated_at
 9. Create migration for `teams` table with columns: id, org_id, name, captain_id (FK to users), created_at
 10. Create migration for `team_members` junction table (team_id, member_id) for many-to-many relationship
 11. Create migration for `tasks` table with columns: id, org_id, title, description, created_by (FK to users), scope (everyone/specific_teams), due_date, created_at, updated_at
