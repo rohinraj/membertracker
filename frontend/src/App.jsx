@@ -13,6 +13,7 @@ import RoleBasedRoute from './components/RoleBasedRoute';
 import MemberForm from './components/MemberForm';
 import TeamForm from './components/TeamForm';
 import TaskForm from './components/TaskForm';
+import UserForm from './components/UserForm';
 
 // Pages
 import Login from './pages/Login';
@@ -23,6 +24,8 @@ import TeamList from './pages/TeamList';
 import TeamDetail from './pages/TeamDetail';
 import TaskList from './pages/TaskList';
 import TaskDetail from './pages/TaskDetail';
+import UserList from './pages/UserList';
+import UserDetail from './pages/UserDetail';
 import Forbidden from './pages/Forbidden';
 import NotFound from './pages/NotFound';
 
@@ -216,10 +219,40 @@ function App() {
             element={
               <RoleBasedRoute allowedRoles={['Admin']}>
                 <Layout>
-                  <div style={{ padding: '24px' }}>
-                    <h1>User Management</h1>
-                    <p>Coming soon...</p>
-                  </div>
+                  <UserList />
+                </Layout>
+              </RoleBasedRoute>
+            }
+          />
+
+          <Route
+            path="/users/new"
+            element={
+              <RoleBasedRoute allowedRoles={['Admin']}>
+                <Layout>
+                  <UserForm />
+                </Layout>
+              </RoleBasedRoute>
+            }
+          />
+
+          <Route
+            path="/users/:id"
+            element={
+              <RoleBasedRoute allowedRoles={['Admin']}>
+                <Layout>
+                  <UserDetail />
+                </Layout>
+              </RoleBasedRoute>
+            }
+          />
+
+          <Route
+            path="/users/:id/edit"
+            element={
+              <RoleBasedRoute allowedRoles={['Admin']}>
+                <Layout>
+                  <UserForm />
                 </Layout>
               </RoleBasedRoute>
             }
