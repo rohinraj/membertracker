@@ -7,6 +7,9 @@ import rateLimit from 'express-rate-limit';
 
 // Import routes
 import authRoutes from './routes/auth.routes.js';
+import userRoutes from './routes/user.routes.js';
+import memberRoutes from './routes/member.routes.js';
+import teamRoutes from './routes/team.routes.js';
 
 // Load environment variables
 dotenv.config();
@@ -55,6 +58,9 @@ app.get('/health', (req, res) => {
 
 // API Routes
 app.use('/api/auth', authRoutes);
+app.use('/api/users', userRoutes);
+app.use('/api/members', memberRoutes);
+app.use('/api/teams', teamRoutes);
 
 // 404 handler
 app.use((req, res) => {
