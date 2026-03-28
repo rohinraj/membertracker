@@ -10,10 +10,13 @@ import useAuthStore from './stores/useAuthStore';
 import Navigation from './components/Navigation';
 import ProtectedRoute from './components/ProtectedRoute';
 import RoleBasedRoute from './components/RoleBasedRoute';
+import MemberForm from './components/MemberForm';
 
 // Pages
 import Login from './pages/Login';
 import Dashboard from './pages/Dashboard';
+import MemberList from './pages/MemberList';
+import MemberDetail from './pages/MemberDetail';
 import Forbidden from './pages/Forbidden';
 import NotFound from './pages/NotFound';
 
@@ -66,18 +69,48 @@ function App() {
             }
           />
 
-          {/* Placeholder routes for future implementation */}
+          {/* Member Routes */}
           <Route
             path="/members"
             element={
               <ProtectedRoute>
                 <Layout>
-                  <div style={{ padding: '24px' }}>
-                    <h1>Members Page</h1>
-                    <p>Coming soon in Phase 8...</p>
-                  </div>
+                  <MemberList />
                 </Layout>
               </ProtectedRoute>
+            }
+          />
+
+          <Route
+            path="/members/new"
+            element={
+              <RoleBasedRoute allowedRoles={['Admin', 'OrgLead']}>
+                <Layout>
+                  <MemberForm />
+                </Layout>
+              </RoleBasedRoute>
+            }
+          />
+
+          <Route
+            path="/members/:id"
+            element={
+              <ProtectedRoute>
+                <Layout>
+                  <MemberDetail />
+                </Layout>
+              </ProtectedRoute>
+            }
+          />
+
+          <Route
+            path="/members/:id/edit"
+            element={
+              <RoleBasedRoute allowedRoles={['Admin', 'OrgLead']}>
+                <Layout>
+                  <MemberForm />
+                </Layout>
+              </RoleBasedRoute>
             }
           />
 

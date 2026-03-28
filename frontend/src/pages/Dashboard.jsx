@@ -2,11 +2,15 @@
  * Dashboard Page
  * Main landing page after login
  */
+import { useNavigate } from 'react-router-dom';
 import useAuthStore from '../stores/useAuthStore';
+import { useMemberStatistics } from '../hooks/useMembers';
 import './Dashboard.css';
 
 const Dashboard = () => {
+  const navigate = useNavigate();
   const user = useAuthStore((state) => state.user);
+  const { data: memberStats } = useMemberStatistics();
 
   return (
     <div className="dashboard-container">
@@ -18,7 +22,7 @@ const Dashboard = () => {
       <div className="dashboard-grid">
         <div className="dashboard-card">
           <h3>Total Members</h3>
-          <p className="card-value">--</p>
+          <p className="card-value">{memberStats?.total_members || '--'}</p>
           <p className="card-label">Tracked members</p>
         </div>
 
@@ -46,12 +50,22 @@ const Dashboard = () => {
         <div className="action-buttons">
           {(user?.role === 'Admin' || user?.role === 'OrgLead') && (
             <>
-              <button className="action-button">Create Member</button>
+              <button 
+                className="action-button"
+                onClick={() => navigate('/members/new')}
+              >
+                Create Member
+              </button>
               <button className="action-button">Create Task</button>
               <button className="action-button">Create Team</button>
             </>
           )}
-          <button className="action-button">View Members</button>
+          <button 
+            className="action-button"
+            onClick={() => navigate('/members')}
+          >
+            View Members
+          </button>
           <button className="action-button">View Tasks</button>
           <button className="action-button">View Teams</button>
         </div>
